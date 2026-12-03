@@ -24,3 +24,6 @@ set -x PATH $PATH $HOME/go/bin
 
 # add cargo to Path
 set -x PATH $PATH $HOME/.cargo/bin
+
+# setup zoxide functions
+zoxide init fish | source
