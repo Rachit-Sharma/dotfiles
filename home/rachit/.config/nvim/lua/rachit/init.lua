@@ -1,3 +1,3 @@
 require("rachit.remaps")
 require("rachit.set")
-require("rachit.lazy")
+require("rachit.vim_pack")

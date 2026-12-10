@@ -2,19 +2,18 @@ local saga = require("lspsaga")
 
 saga.setup({
 	-- your configuration
+	finder = {
+		default = "def+ref+imp",
+	},
 })
+vim.diagnostic.config({ virtual_text = { current_line = true } })
 
--- Lsp finder find the symbol definition implement reference
--- if there is no implement it will hide
--- when you use action in finder like open vsplit then you can
--- use <C-t> to jump back
-vim.keymap.set("n", "gh", "<cmd>Lspsaga lsp_finder<CR>")
+-- Callhierarchy
+vim.keymap.set("n", "<Leader>lci", "<cmd>Lspsaga incoming_calls<CR>")
+vim.keymap.set("n", "<Leader>lco", "<cmd>Lspsaga outgoing_calls<CR>")
 
 -- Code action
 vim.keymap.set({ "n", "v" }, "<leader>lca", "<cmd>Lspsaga code_action<CR>")
-
--- Rename
-vim.keymap.set("n", "<leader>lgr", "<cmd>Lspsaga rename<CR>")
 
 -- Peek Definition
 -- you can edit the definition file in this flaotwindow
@@ -45,17 +44,19 @@ vim.keymap.set("n", "]E", function()
 	require("lspsaga.diagnostic").goto_next({ severity = vim.diagnostic.severity.ERROR })
 end)
 
--- Toggle Outline
-vim.keymap.set("n", "<leader>lo", "<cmd>Lspsaga outline<CR>")
+-- Lsp finder find the symbol definition implement reference
+-- if there is no implement it will hide
+-- when you use action in finder like open vsplit then you can
+-- use <C-t> to jump back
+vim.keymap.set("n", "<Leader>lgh", "<cmd>Lspsaga finder<CR>")
 
 -- Hover Doc
 -- if there has no hover will have a notify no information available
 -- to disable it just Lspsaga hover_doc ++quiet
 vim.keymap.set("n", "<leader>lK", "<cmd>Lspsaga hover_doc<CR>")
 
--- Callhierarchy
-vim.keymap.set("n", "<Leader>lci", "<cmd>Lspsaga incoming_calls<CR>")
-vim.keymap.set("n", "<Leader>lco", "<cmd>Lspsaga outgoing_calls<CR>")
+-- Toggle Outline
+vim.keymap.set("n", "<leader>lo", "<cmd>Lspsaga outline<CR>")
 
--- Float terminal
-vim.keymap.set({ "n", "t" }, "<A-d>", "<cmd>Lspsaga term_toggle<CR>")
+-- Rename
+vim.keymap.set("n", "<leader>lgr", "<cmd>Lspsaga rename<CR>")
