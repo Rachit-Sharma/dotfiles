@@ -33,6 +33,8 @@ vim.opt.signcolumn = "yes"
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+vim.g.have_nerd_font = true
+
 -- for neovide
 vim.opt.guifont = { "Maple Mono NF,FantasqueSansM Nerd Font Mono:h11" }
 vim.g.neovide_hide_mouse_when_typing = true

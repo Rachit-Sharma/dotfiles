@@ -1,4 +1,4 @@
-local wilder = require("wilder")
+--[[ local wilder = require("wilder")
 wilder.setup({ modes = { ":", "/", "?" } })
 wilder.set_option(
     "renderer",
@@ -10,11 +10,12 @@ wilder.set_option(
         min_height = 0, -- set to the same as 'max_height' for a fixed height window
         prompt_position = "top", -- 'top' or 'bottom' to set the location of the prompt
         reverse = 0, -- set to 1 to reverse the order of the list, use in combination with 'prompt_position'
-        left = { " ", wilder.popupmenu_devicons() },
+        left = { " ", wilder.popupmenu_devicons()},
+        right = {' ', wilder.popupmenu_scrollbar()},
         highlighter = {
             wilder.lua_pcre2_highlighter(), -- requires `luarocks install pcre2`
             wilder.lua_fzy_highlighter(), -- requires fzy-lua-native vim plugin found
-            -- at https://github.com/romgrk/fzy-lua-native
+                                          -- at https://github.com/romgrk/fzy-lua-native
         },
         highlights = {
             accent = wilder.make_hl(
@@ -24,4 +25,4 @@ wilder.set_option(
             ),
         },
     }))
-)
+) ]]
