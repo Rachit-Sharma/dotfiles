@@ -87,7 +87,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 local servers = {
 	clangd = {},
 	bashls = {},
-	fish_lsp = {},
 	html = {},
 	cssls = {},
 	tsc = {},
@@ -154,6 +153,8 @@ local servers = {
 		},
 	},
 	ltex_plus = {},
+
+	oxlint = {},
 }
 
 require("mason").setup({})
