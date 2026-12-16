@@ -106,8 +106,6 @@ vim.pack.add({
 	gh("JoosepAlviste/nvim-ts-context-commentstring"),
 })
 
-vim.pack.add({ gh("mattn/emmet-vim") })
-
 vim.pack.add({
 	gh("lukas-reineke/indent-blankline.nvim"),
 })
