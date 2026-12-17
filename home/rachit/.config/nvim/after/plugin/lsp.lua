@@ -88,6 +88,7 @@ local servers = {
 	clangd = {},
 	bashls = {},
 	html = {},
+	emmet_language_server = {},
 	cssls = {},
 	tsc = {},
 	docker_language_server = {},
